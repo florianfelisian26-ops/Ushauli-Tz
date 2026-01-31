@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8">
+  <title>AI Life Mentor | Official</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body{
+      margin:0;
+      font-family:Arial, sans-serif;
+      background:#0f2027;
+      color:#fff;
+    }
+    header{
+      padding:50px 20px;
+      text-align:center;
+      background:linear-gradient(135deg,#203a43,#2c5364);
+    }
+    section{
+      padding:40px 20px;
+      max-width:900px;
+      margin:auto;
+    }
+    .card{
+      background:rgba(255,255,255,0.1);
+      padding:25px;
+      border-radius:15px;
+      margin-bottom:25px;
+      box-shadow:0 10px 30px rgba(0,0,0,.4);
+    }
+    h1,h2{
+      color:#00ffcc;
+    }
+    input,textarea{
+      width:100%;
+      padding:12px;
+      border-radius:8px;
+      border:none;
+      margin-top:10px;
+    }
+    button{
+      margin-top:15px;
+      padding:12px 30px;
+      border:none;
+      border-radius:30px;
+      background:#00ffcc;
+      font-size:16px;
+      cursor:pointer;
+    }
+    button:hover{background:#00ccaa;}
+    footer{
+      text-align:center;
+      padding:20px;
+      font-size:14px;
+      opacity:.8;
+    }
+  </style>
+</head>
+
+<body oncontextmenu="return false">
+
+<header>
+  <h1>AI Life Mentor</h1>
+  <p>Professional Life Guidance & Support</p>
+</header>
+
+<section>
+
+  <!-- ABOUT -->
+  <div class="card">
+    <h2>Kuhusu Huduma</h2>
+    <p>
+      AI Life Mentor inatoa ushauri wa maisha, mwelekeo wa mafanikio,
+      nidhamu ya akili na msaada wa kiakili kwa vijana na watu wazima.
+    </p>
+  </div>
+
+  <!-- PAYMENT -->
+  <div class="card">
+    <h2>Support & Malipo</h2>
+    <p>Changia / lipia huduma kwa <b>M-Pesa Tanzania</b></p>
+    <h3 style="color:#00ffcc;">0765 417 146</h3>
+    <p>Jina: <b>FLORIAN</b></p>
+
+    <button onclick="support()">Nimelipa / Natoa Support</button>
+  </div>
+
+  <!-- CONTACT -->
+  <div class="card">
+    <h2>Contact</h2>
+    <form onsubmit="sendMessage(event)">
+      <input type="text" id="name" placeholder="Jina lako" required>
+      <input type="email" id="email" placeholder="Email yako" required>
+      <textarea id="message" rows="4" placeholder="Ujumbe wako" required></textarea>
+      <button type="submit">Tuma Ujumbe</button>
+    </form>
+  </div>
+
+</section>
+
+<footer>
+  <p>© 2026 AI Life Mentor</p>
+  <p><b>Made by Florian</b></p>
+</footer>
+
+<script>
+  function support(){
+    alert("Asante kwa support! Tafadhali wasiliana nami kuthibitisha.");
+    window.open("https://wa.me/255765417146","_blank");
+  }
+
+  function sendMessage(e){
+    e.preventDefault();
+    let name=document.getElementById("name").value;
+    let msg=document.getElementById("message").value;
+
+    let text=`Habari, mimi ni ${name}. ${msg}`;
+    window.open(
+      "https://wa.me/255765417146?text="+encodeURIComponent(text),
+      "_blank"
+    );
+  }
+
+  // Basic inspect protection
+  document.addEventListener("keydown",e=>{
+    if(e.key==="F12"){e.preventDefault();}
+  });
+</script>
+
+</body>
+</html>
